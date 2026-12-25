@@ -1,77 +1,103 @@
+<div align="center">
+
+<img src="public/images/logo-256.png" width="140" alt="ScheduleGuard logo">
+
 # ScheduleGuard
 
-Symfony 7.4 + RoadRunner backend, Vue 3 + Pinia + Vue Router frontend built with
-Symfony Webpack Encore. Data is stored in SQLite.
+**Schedule blocks, not exceptions. AdGuard Home, on your clock.**
 
-## Development with Docker
+[AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) schedules when to *allow* blocked services. ScheduleGuard flips that: services stay available and are **blocked** during the hours you choose — for example, social media blocked during work hours, Mon–Fri 09:00–17:00, and available the rest of the time. AdGuard Home's built-in scheduling doesn't fit that pattern well; ScheduleGuard drives one or many AdGuard Home instances through their API, with a clean web UI and no agent to install.
 
-Prerequisites: Docker with Docker Compose.
+![PHP](https://img.shields.io/badge/PHP-8.5-777BB4?logo=php&logoColor=white)
+![Symfony](https://img.shields.io/badge/Symfony-7.4-000000?logo=symfony&logoColor=white)
+![Vue](https://img.shields.io/badge/Vue-3-4FC08D?logo=vue.js&logoColor=white)
+[![Docker](https://img.shields.io/badge/Docker-ghcr.io%2Fchazzbg%2Fscheduleguard-2496ED?logo=docker&logoColor=white)](https://github.com/chazzbg/scheduleguard/pkgs/container/scheduleguard)
+
+</div>
+
+## Features
+
+- **Time-based rules** — pick days of the week and block/unblock times (in `APP_TZ`).
+- **Global or per-client** — block services for every device or only selected clients.
+- **Multiple servers** — one rule can target several AdGuard Home servers.
+- **Quiet hours made easy** — e.g. block social media Mon–Fri 09:00–17:00, unblocked otherwise.
+- **History** — see every action applied, when, and to which rule.
+- **Enable/disable toggle** — pause a rule without deleting it.
+
+## Screenshots
+
+![Rules and servers](docs/screenshots/rules.png)
+![Rule editor](docs/screenshots/rule-editor.png)
+![History](docs/screenshots/history.png)
+
+## Quick start
+
+```bash
+docker run -d --name scheduleguard \
+  -p 8080:8080 \
+  -v scheduleguard_data:/data \
+  ghcr.io/chazzbg/scheduleguard
+```
+
+Or with Docker Compose:
+
+```yaml
+services:
+  scheduleguard:
+    image: ghcr.io/chazzbg/scheduleguard
+    ports:
+      - "8080:8080"
+    volumes:
+      - scheduleguard_data:/data
+    environment:
+      APP_TZ: Europe/Sofia
+
+volumes:
+  scheduleguard_data:
+```
+
+Open **http://localhost:8080**, add your AdGuard Home server (URL + admin credentials), then create a rule.
+
+## Environment variables
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `APP_TZ` | no | `UTC` | Timezone used to evaluate schedules. |
+| `APP_SECRET` | no | auto-generated | Symfony app secret. Persisted to `/data/.secret` if unset. |
+| `DATABASE_FILE` | no | `/data/data.db` | SQLite database path. |
+| `APP_ENV` | no | `prod` | Symfony environment (`dev` for development). |
+
+## Development
+
+Prerequisites: Docker with Compose.
 
 ```bash
 docker compose up --build
 ```
 
-The first run builds the backend dev image and installs the frontend packages into
-a Docker volume, so it takes a little while. Later runs only need
-`docker compose up`. Add `-d` to run in the background.
+| Service | URL | Purpose |
+|---------|-----|---------|
+| backend | http://localhost:8080 | Symfony + RoadRunner app and `/api/*` |
+| frontend | http://localhost:8081 | Encore dev server (assets + HMR only) |
 
-| Service  | URL                        | What it is                                              |
-|----------|----------------------------|---------------------------------------------------------|
-| backend  | http://localhost:8080      | Symfony / RoadRunner (HTML + `/api/*`)                  |
-| frontend | http://localhost:8081      | Encore webpack dev-server (JS/CSS assets + HMR only)    |
-
-Open **http://localhost:8080**, not 8081. The backend renders the Twig shell;
-the dev-server compiles the frontend in memory, writes
-`public/build/entrypoints.json` and `manifest.json`, and Twig's
-`encore_entry_*` tags load the JS/CSS from `http://localhost:8081`.
-
-How it fits together:
-
-- **backend** (`Dockerfile.dev`): PHP 8.5 with dev Composer packages and
-  RoadRunner. The project is bind-mounted at `/app`; the existing
-  `entrypoint.sh` generates `APP_SECRET`, creates/updates the SQLite database,
-  then RoadRunner runs with `.rr.dev.yaml`. Changes to `.php`, `.yaml` and
-  `.twig` files reload automatically. SQLite lives in the Docker volume `data`
-  at `/data/data.db`.
-- **frontend** (`node:22-alpine`): runs `yarn dev-server` (`encore dev-server`
-  on port 8081, with `node_modules` in a Docker volume). Vue/SCSS/JS changes
-  hot-reload in the browser. Frontend source is in `assets/`, entry point is
-  `assets/app.js`, config is `webpack.config.js`, scripts are in `package.json`.
-- Compose sets `APP_ENV=dev`, `APP_TZ=Europe/Sofia` and
-  `DATABASE_FILE=/data/data.db`, so a host `.env` is not required for Docker.
-
-Useful commands:
+Open **8080**, not 8081. Source changes hot-reload; SQLite lives in `var/data.db`.
 
 ```bash
-docker compose logs -f backend      # or frontend, or omit the service
-docker compose down                 # stop, keep database and volumes
-docker compose down -v              # stop and wipe SQLite data + secrets
-docker compose exec backend php bin/console about
-docker compose exec backend php bin/console app:run-schedule   # run scheduler once
-docker compose run --rm frontend yarn add <package>
-docker compose restart frontend     # after changing package.json / yarn.lock
-docker compose up --build           # after changing Dockerfile.dev
+docker compose exec backend php bin/console app:run-schedule              # run scheduler once
+docker compose exec backend php bin/console app:run-schedule --force-block
+docker compose down -v                                                    # stop and wipe all data
 ```
 
-Notes:
+**Stack:** Symfony 7.4 + RoadRunner 3 + Doctrine (SQLite), Vue 3 + Pinia + Vue Router, built with Webpack Encore.
 
-- The dev containers run as root, so files they generate on the bind mount
-  (`public/build/`, `public/bundles/`, `var/`) can be owned by root on the host.
-- The dev-server advertises `localhost:8081`; keep the frontend port mapping
-  `8081:8081` unless you also update `--public` in `docker-compose.yml`.
-- The scheduler loop is part of the production `.rr.yaml`, not `.rr.dev.yaml`;
-  in development run `app:run-schedule` manually as shown above when needed.
-
-## Production image
-
-`Dockerfile` is the production build (compiled frontend, `--no-dev` Composer
-packages, RoadRunner with `.rr.yaml`):
+Production build:
 
 ```bash
-docker build -t adguardhome-schedule .
-docker run -d -p 8090:8080 -v adguard_data:/data adguardhome-schedule
+docker build -t scheduleguard .
 ```
 
-Do not bind-mount the source directory over `/app` when running this image:
-it hides the image's dev-free `vendor/` and built `public/build/`, which makes
-the app fail with a missing `public/build/entrypoints.json`.
+See [STYLE.md](STYLE.md) for the UI guidelines.
+
+## AI disclosure
+
+ScheduleGuard was started and built without AI. AI tools were used later to help prepare it for public release — docs, UI polish, packaging, and bug fixes.
