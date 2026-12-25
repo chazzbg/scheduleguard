@@ -22,4 +22,12 @@ export default class Base {
             throw  e
         })
     }
+
+    put(path, data) {
+        return this.client.put(path, data).then(response => {
+            return response.data
+        }).catch((e) => {
+            throw e
+        })
+    }
 }

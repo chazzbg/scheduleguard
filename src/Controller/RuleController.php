@@ -74,6 +74,22 @@ class RuleController extends AbstractController
         return new Response();
     }
 
+    #[Route('/{rule}/status', name: 'status', methods: ['PUT'])]
+    public function status(Rule $rule, Request $request, ManagerRegistry $registry): JsonResponse
+    {
+        $enabled = $request->toArray()['enabled'] ?? null;
+        if (!is_bool($enabled)) {
+            return $this->json(['error' => 'enabled boolean required'], 400);
+        }
+
+        $rule->setEnabled($enabled);
+        $registry->getManager()->flush();
+
+        return $this->json($rule, 200, [], [
+            AbstractNormalizer::IGNORED_ATTRIBUTES => ['rules', 'username', 'password', 'traces']
+        ]);
+    }
+
     #[Route('/{rule}/block', name: 'block', methods: ['POST'])]
     public function block(Rule $rule, ScheduleRunner $runner): JsonResponse
     {

@@ -36,6 +36,12 @@
         </div>
 
         <div class="btn-group btn-group-sm flex-shrink-0">
+          <button type="button" class="btn btn-light border"
+                  :title="rule.enabled === false ? 'Enable rule' : 'Pause rule'"
+                  :aria-label="rule.enabled === false ? 'Enable rule' : 'Pause rule'"
+                  @click="toggleStatus(rule)">
+            <i class="bi" :class="rule.enabled === false ? 'bi-play-fill' : 'bi-pause-fill'"></i>
+          </button>
           <router-link :to="{name: 'rule_edit', params: {id: rule.id}}"
                        class="btn btn-light border">
             <i class="bi bi-pencil-square me-1"></i> Edit
@@ -129,6 +135,11 @@ let deleteRule = async (id) => {
 
 let runAction = async (id, action) => {
   await api.rules[action](id)
+  store.loadRules()
+}
+
+let toggleStatus = async (rule) => {
+  await api.rules.status(rule.id, rule.enabled === false)
   store.loadRules()
 }
 onMounted(async () => {
