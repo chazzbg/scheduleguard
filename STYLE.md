@@ -35,7 +35,7 @@ in new CSS instead of re-declaring hex values.
 ## Layout conventions
 
 - Pages live in a `.row` with a centred `col-12 col-md-9/10 col-lg-9 mx-auto py-4` column; homepage is `row g-4 py-4` with a 3/9 split.
-- Navbar: `.navbar-sg.sticky-top` (white, bottom border, indigo shield icon + navy bold brand; History is `btn-sm btn-light border`).
+- Navbar: `.navbar-sg.sticky-top` (white, bottom border, shield logo (`public/images/logo-*.png`) + navy bold brand; History is `btn-sm btn-light border`).
 - Cards use the shared `.card` shadow, `p-4` body for forms, `p-3` for list rows.
 - Form pages start with a muted back `<router-link>` (`← Servers` / `← Rules`), then `h1.h3.fw-bold`; add forms keep the title row (RuleForm puts an Enabled switch on the right).
 - Forms use plain `<label class="form-label fw-semibold">` above inputs — **do not** use `form-floating`.
