@@ -1,4 +1,4 @@
-version: "2.7"
+version: "3"
 rpc:
   listen: 'tcp://127.0.0.1:6001'
 server:
@@ -13,7 +13,7 @@ http:
   address: 0.0.0.0:8080
 
   middleware:
-    - gzip
+    - compression
     - static
     - http_metrics
   uploads:
@@ -41,7 +41,7 @@ logs:
 reload:
   enabled: true
   interval: 1s
-  patterns: [ ".php", ".yaml",".twig",".config.js" ]
+  patterns: [ ".php", ".yaml", ".twig", ".config.js" ]
   services:
     http:
       dirs: [ "." ]

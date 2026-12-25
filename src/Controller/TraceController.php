@@ -7,7 +7,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 
 #[Route('/api/trace', name: 'api_trace_', priority: 10)]
@@ -21,7 +21,7 @@ class TraceController extends AbstractController
     {
         $repo = $registry->getRepository(Trace::class);
 
-        $offset = ((int)$request->get('page', 1) - 1) * self::RESULTS_LIMIT;
+        $offset = ((int)$request->query->get('page', 1) - 1) * self::RESULTS_LIMIT;
         $traces = $repo->findBy([], ['createdAt' => 'DESC'], self::RESULTS_LIMIT, $offset);
 
         return $this->json($traces, 200, [], [

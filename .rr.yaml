@@ -9,18 +9,17 @@
 
 # Important: TCP port numbers for each plugin (rpc, http, etc) must be unique!
 
-version: '2.7'
+version: '3'
 rpc:
     listen: 'tcp://127.0.0.1:6001'
 server:
     command: "php public/index.php"
-    #command: "php bin/console baldinof:roadrunner:worker"
     env:
         - APP_RUNTIME: Baldinof\RoadRunnerBundle\Runtime\Runtime
 http:
     address: '0.0.0.0:8080'
     middleware:
-        - gzip
+        - compression
         - static
         - http_metrics
     uploads:
@@ -39,11 +38,10 @@ http:
             max_worker_memory: 100
 service:
     runner:
-        command:  "php bin/console app:run-schedule"
+        command: "php bin/console app:run-schedule"
         process_num: 1
-        restart_delay: 60s
+        restart_sec: 60
         remain_after_exit: true
-
 logs:
     mode: production
     encoding: json
@@ -55,7 +53,6 @@ logs:
             mode: raw
         metrics:
             level: info
-
 metrics:
     address: '0.0.0.0:2112'
 status:

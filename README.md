@@ -1,6 +1,6 @@
 # AdGuard Home Schedule
 
-Symfony 6.1 + RoadRunner backend, Vue 3 + Pinia + Vue Router frontend built with
+Symfony 7.4 + RoadRunner backend, Vue 3 + Pinia + Vue Router frontend built with
 Symfony Webpack Encore. Data is stored in SQLite.
 
 ## Development with Docker
@@ -27,7 +27,7 @@ the dev-server compiles the frontend in memory, writes
 
 How it fits together:
 
-- **backend** (`Dockerfile.dev`): PHP 8.1 with dev Composer packages and
+- **backend** (`Dockerfile.dev`): PHP 8.3 with dev Composer packages and
   RoadRunner. The project is bind-mounted at `/app`; the existing
   `entrypoint.sh` generates `APP_SECRET`, creates/updates the SQLite database,
   then RoadRunner runs with `.rr.dev.yaml`. Changes to `.php`, `.yaml` and

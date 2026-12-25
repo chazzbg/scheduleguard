@@ -9,7 +9,7 @@ COPY assets assets
 RUN yarn install && yarn build
 
 # Dockerfile
-FROM php:8.1-alpine
+FROM php:8.3-alpine
 
 COPY --from=ghcr.io/mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 
@@ -24,7 +24,7 @@ COPY composer.json composer.lock ./
 
 RUN composer install --no-dev --no-scripts --prefer-dist --no-progress --no-interaction
 
-RUN ./vendor/bin/rr get-binary --location /usr/local/bin
+RUN ./vendor/bin/rr get-binary --location /usr/local/bin --no-config
 
 COPY . .
 

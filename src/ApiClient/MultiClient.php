@@ -28,8 +28,6 @@ class MultiClient
 
     public function setServers(Collection|array $servers)
     {
-        $this->servers = $servers;
-
         foreach ($servers as $server) {
             $client = new AdGuardHomeClient($this->client);
             $client->setServer($server);
