@@ -4,7 +4,7 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "require": {
-        "php": ">=8.2",
+        "php": ">=8.5",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "adhocore/cron-expr": "^1.1",
@@ -15,7 +15,6 @@
         "nyholm/psr7": "^1.5",
         "phpdocumentor/reflection-docblock": "^6.0",
         "phpstan/phpdoc-parser": "^2.0",
-        "roadrunner/cli": "^3.1",
         "roadrunner/metrics": "^3.4",
         "roadrunner/roadrunner": "^3.5",
         "symfony/console": "7.4.*",

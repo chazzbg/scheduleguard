@@ -25,7 +25,7 @@ class Tracer
           RuleAction::ACTION_UNBLOCK => 'unblock'
         };
         $trace = new  Trace();
-        $trace->setCreatedAt(new \DateTime())
+        $trace->setCreatedAt(new \DateTimeImmutable())
             ->setAct($action)
             ->setRule($rule)
             ->setServices($rule->getServices())

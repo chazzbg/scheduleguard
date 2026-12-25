@@ -133,7 +133,7 @@ class ScheduleRunner
                         'error' => $e->getMessage()
                     ], $action, true);
                 }
-                $rule->setAppliedAt(new \DateTime());
+                $rule->setAppliedAt(new \DateTimeImmutable());
                 $this->repo->save($rule);
             }
         }

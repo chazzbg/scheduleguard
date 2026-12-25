@@ -27,7 +27,7 @@ the dev-server compiles the frontend in memory, writes
 
 How it fits together:
 
-- **backend** (`Dockerfile.dev`): PHP 8.3 with dev Composer packages and
+- **backend** (`Dockerfile.dev`): PHP 8.5 with dev Composer packages and
   RoadRunner. The project is bind-mounted at `/app`; the existing
   `entrypoint.sh` generates `APP_SECRET`, creates/updates the SQLite database,
   then RoadRunner runs with `.rr.dev.yaml`. Changes to `.php`, `.yaml` and

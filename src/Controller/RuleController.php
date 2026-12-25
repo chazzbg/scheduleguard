@@ -123,7 +123,7 @@ class RuleController extends AbstractController
         ] );
     }
 
-    public function convertTimeCallback($innerObject, $outerObject, string $attributeName, string $format = null, array $context = []) {;
+    public function convertTimeCallback($innerObject, $outerObject, string $attributeName, ?string $format = null, array $context = []) : string {
         return $innerObject instanceof \DateTimeInterface ? $innerObject->format('H:i') : '';
     }
 }

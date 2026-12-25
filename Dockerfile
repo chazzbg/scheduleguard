@@ -9,7 +9,7 @@ COPY assets assets
 RUN yarn install && yarn build
 
 # Dockerfile
-FROM php:8.3-alpine
+FROM php:8.5-alpine
 
 COPY --from=ghcr.io/mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 
@@ -19,12 +19,11 @@ RUN install-php-extensions bcmath intl opcache zip sockets && \
 WORKDIR /app
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
+COPY --from=ghcr.io/roadrunner-server/roadrunner:3.5.1 /usr/bin/rr /usr/local/bin/rr
 
 COPY composer.json composer.lock ./
 
 RUN composer install --no-dev --no-scripts --prefer-dist --no-progress --no-interaction
-
-RUN ./vendor/bin/rr get-binary --location /usr/local/bin --no-config
 
 COPY . .
 

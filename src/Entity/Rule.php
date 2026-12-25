@@ -57,6 +57,11 @@ class Rule
     private array $clients = [];
 
     #[ORM\ManyToMany(targetEntity: Server::class, inversedBy: 'rules')]
+    #[ORM\JoinTable(
+        name: 'rule_server',
+        foreignKeyName: 'fk_rule_server_rule',
+        inverseForeignKeyName: 'fk_rule_server_server',
+    )]
     #[Assert\NotNull]
     #[Assert\Count(min: 1, minMessage: "Select at least one server")]
     private Collection $servers;
@@ -67,8 +72,8 @@ class Rule
     #[ORM\OneToMany(mappedBy: 'rule', targetEntity: Trace::class, orphanRemoval: true)]
     private Collection $traces;
 
-    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
-    private ?\DateTimeInterface $appliedAt = null;
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $appliedAt = null;
 
     #[ORM\Column(type: Types::TIME_IMMUTABLE, nullable: true)]
     #[Assert\NotBlank]
@@ -270,12 +275,12 @@ class Rule
         return $this;
     }
 
-    public function getAppliedAt(): ?\DateTimeInterface
+    public function getAppliedAt(): ?\DateTimeImmutable
     {
         return $this->appliedAt;
     }
 
-    public function setAppliedAt(?\DateTimeInterface $appliedAt): self
+    public function setAppliedAt(?\DateTimeImmutable $appliedAt): self
     {
         $this->appliedAt = $appliedAt;
 
