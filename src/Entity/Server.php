@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\ApiClient\SchemaEnum;
 use App\Repository\ServerRepository;
+use App\Validator\ValidHost;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -25,7 +26,7 @@ class Server
 
     #[ORM\Column(length: 255, unique: true)]
     #[Assert\NotBlank]
-    #[Assert\Hostname]
+    #[ValidHost]
     private ?string $host = null;
 
     #[ORM\Column(length: 255)]
