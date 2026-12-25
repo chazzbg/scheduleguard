@@ -1,30 +1,34 @@
 <template>
-  <div class="d-flex flex-row align-items-center">
-    <h1 class="">Servers</h1>
-    <router-link to="/server/add" class="btn btn-outline-primary btn-sm ms-4">Add server</router-link>
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h5 class="fw-bold mb-0">Servers</h5>
+    <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ store.servers.length }}</span>
   </div>
-  <div v-if="state.running" >
+  <div v-if="state.running" class="small text-muted mb-2">
     Loading servers...
   </div>
   <div v-if="state.error" class="alert alert-danger">
     {{state.error}}
   </div>
-  <div class="card mb-2"  v-for=" (server, k) in store.servers" :key="server.host">
-    <div class="card-body d-flex flex-column flex-md-row align-items-top align-items-md-center justify-content-start justify-content-md-between" >
+  <div class="card mb-2" v-for="server in store.servers" :key="server.id">
+    <div class="card-body d-flex align-items-center gap-2 py-3">
+      <span class="sg-service-icon sg-service-icon-md"><i class="bi bi-hdd-network"></i></span>
       <div class="flex-fill" style="min-width: 0">
-        <h5 class="card-title">{{server.name}}</h5>
-        <h6 class="card-subtitle mb-2 text-muted text-break">{{server.host}}</h6>
+        <div class="fw-semibold text-truncate">{{server.name}}</div>
+        <div class="small text-muted text-break">{{server.host}}</div>
       </div>
-      <div class="d-flex mb-2 mb-md-0 flex-row flex-md-column flex-shrink-0">
-        <router-link :to="{name: 'server_edit', params: {id: server.id}}" class="btn btn-sm btn-primary me-2 flex-fill mb-0 mb-md-2">
-          <i class="bi-pencil-square"></i> Edit
-        </router-link>
-        <button  class="btn btn-sm btn-danger me-2 flex-fill" @click="confirmDelete(server.id)">
-          <i class="bi-trash-fill"></i> Delete
-        </button>
-      </div>
+      <router-link :to="{name: 'server_edit', params: {id: server.id}}" class="btn btn-sm btn-light border"
+                   title="Edit server" aria-label="Edit server">
+        <i class="bi bi-pencil-square"></i>
+      </router-link>
+      <button type="button" class="btn btn-sm btn-light border text-danger" title="Delete server"
+              aria-label="Delete server" @click="confirmDelete(server.id)">
+        <i class="bi bi-trash"></i>
+      </button>
     </div>
   </div>
+  <router-link to="/server/add" class="btn sg-add-tile w-100">
+    <i class="bi bi-plus-lg me-1"></i> Add server
+  </router-link>
 </template>
 
 <script setup>
@@ -52,7 +56,7 @@ let deleteServer = async (id) => {
   store.loadServers()
   useRuleStore().loadRules()
 }
-onMounted(async  () => {
+onMounted(async () => {
   try {
     await store.loadServers()
   } catch (e) {
