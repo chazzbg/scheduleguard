@@ -2,8 +2,8 @@
 
 namespace App\Entity;
 
-use App\ApiClient\ServicesEnum;
 use App\Repository\RuleRepository;
+use App\Validator\ValidServices;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
@@ -49,7 +49,7 @@ class Rule
 
 
     #[ORM\Column(type: Types::JSON, nullable: true)]
-    #[Assert\Choice(choices: ServicesEnum::ALL, multiple: true)]
+    #[ValidServices]
     #[Assert\NotBlank]
     private array $services = [];
 
