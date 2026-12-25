@@ -9,7 +9,7 @@ export const userTraceStore = defineStore('trace', () => {
 
     let load = (page) => {
         let localTotal, all;
-        Promise.all([
+        return Promise.all([
             api.traces.total(),
             api.traces.index(page)
         ]).then(values => {
