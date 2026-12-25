@@ -1,4 +1,4 @@
-FROM node:current-alpine as frontend
+FROM node:current-alpine AS frontend
 WORKDIR /app
 
 RUN apk update && apk add yarn && mkdir public
@@ -11,9 +11,10 @@ RUN yarn install && yarn build
 # Dockerfile
 FROM php:8.1-alpine
 
-RUN apk add --no-cache autoconf openssl-dev g++ make pcre-dev icu-dev zlib-dev libzip-dev && \
-    docker-php-ext-install bcmath intl opcache zip sockets && \
-    apk del --purge autoconf g++ make
+COPY --from=ghcr.io/mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
+
+RUN install-php-extensions bcmath intl opcache zip sockets && \
+    apk del --no-cache ${PHPIZE_DEPS} ${BUILD_DEPENDS}
 
 WORKDIR /app
 
