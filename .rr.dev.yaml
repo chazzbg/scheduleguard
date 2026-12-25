@@ -26,6 +26,8 @@ http:
     forbid:
       - .php
       - .htaccess
+  pool:
+    debug: true
 
 logs:
   mode: development
@@ -38,16 +40,6 @@ logs:
     metrics:
       level: debug
 
-reload:
-  enabled: true
-  interval: 1s
-  patterns: [ ".php", ".yaml", ".twig", ".config.js" ]
-  services:
-    http:
-      dirs: [ "." ]
-      recursive: true
-      ignore:
-        - "var"
 metrics:
   address: '0.0.0.0:2112'
 status:

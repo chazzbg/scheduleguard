@@ -60,14 +60,33 @@
               {{ server.name }}
             </div>
           </div>
-          <div class="d-flex  mb-2 mb-md-0 flex-row flex-md-column">
+          <div class="btn-group btn-group-sm mb-2 mb-md-0 flex-shrink-0">
             <router-link :to="{name: 'rule_edit', params: {id: rule.id}}"
-                         class="btn btn-sm btn-primary me-2 flex-fill mb-0 mb-md-2">
+                         class="btn btn-primary">
               <i class="bi-pencil-square"></i> Edit
             </router-link>
-            <button class="btn btn-sm btn-danger me-2 flex-fill" @click="confirmDelete(rule.id)">
-              <i class="bi-trash-fill"></i> Delete
+            <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="visually-hidden">Toggle dropdown</span>
             </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <button class="dropdown-item" @click="runAction(rule.id, 'block')">
+                  <i class="bi-play-fill"></i> Block now
+                </button>
+              </li>
+              <li>
+                <button class="dropdown-item" @click="runAction(rule.id, 'unblock')">
+                  <i class="bi-stop-fill"></i> Unblock now
+                </button>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <button class="dropdown-item text-danger" @click="confirmDelete(rule.id)">
+                  <i class="bi-trash-fill"></i> Delete
+                </button>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -112,6 +131,11 @@ let confirmDelete = (id) => {
 
 let deleteRule = async (id) => {
   await api.rules.delete(id)
+  store.loadRules()
+}
+
+let runAction = async (id, action) => {
+  await api.rules[action](id)
   store.loadRules()
 }
 onMounted(async () => {

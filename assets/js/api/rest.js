@@ -26,4 +26,12 @@ export default class Rest extends Base {
         return this.client.delete(`/${this.object}/${id}`)
     }
 
+    async block(id) {
+        return this.post(`/${this.object}/${id}/block`)
+    }
+
+    async unblock(id) {
+        return this.post(`/${this.object}/${id}/unblock`)
+    }
+
 }

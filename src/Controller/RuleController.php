@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Rule;
 use App\Entity\Server;
+use App\Service\ScheduleRunner;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -71,6 +72,26 @@ class RuleController extends AbstractController
         $manager->remove($rule);
         $manager->flush();
         return new Response();
+    }
+
+    #[Route('/{rule}/block', name: 'block', methods: ['POST'])]
+    public function block(Rule $rule, ScheduleRunner $runner): JsonResponse
+    {
+        $runner->run(true, false, $rule);
+
+        return $this->json($rule, 200, [], [
+            AbstractNormalizer::IGNORED_ATTRIBUTES => ['rules', 'username', 'password', 'traces']
+        ]);
+    }
+
+    #[Route('/{rule}/unblock', name: 'unblock', methods: ['POST'])]
+    public function unblock(Rule $rule, ScheduleRunner $runner): JsonResponse
+    {
+        $runner->run(false, true, $rule);
+
+        return $this->json($rule, 200, [], [
+            AbstractNormalizer::IGNORED_ATTRIBUTES => ['rules', 'username', 'password', 'traces']
+        ]);
     }
 
 

@@ -35,14 +35,14 @@ class ScheduleRunner
 
     }
 
-    public function run($forceBlock = false, $forceUnblock = false)
+    public function run($forceBlock = false, $forceUnblock = false, ?Rule $rule = null)
     {
 
         $this->forceBlock = $forceBlock;
         $this->forceUnblock = $forceUnblock;
 
         $this->repo = $this->registry->getRepository(Rule::class);
-        $rules = $this->repo->findActiveRules();
+        $rules = $rule ? [$rule] : $this->repo->findActiveRules();
 
         if(!$rules){
             $this->logger->info('No Rules to be executed!');
