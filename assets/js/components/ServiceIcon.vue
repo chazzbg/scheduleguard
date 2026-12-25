@@ -16,7 +16,15 @@ export default {
 
 <style type="text/css" scoped>
 div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 20px;
   height: 20px;
+}
+div :deep(svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 </style>

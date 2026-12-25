@@ -11,11 +11,11 @@
   </div>
   <div class="card mb-2"  v-for=" (server, k) in store.servers" :key="server.host">
     <div class="card-body d-flex flex-column flex-md-row align-items-top align-items-md-center justify-content-start justify-content-md-between" >
-      <div class="flex-fill">
+      <div class="flex-fill" style="min-width: 0">
         <h5 class="card-title">{{server.name}}</h5>
-        <h6 class="card-subtitle mb-2 text-muted">{{server.host}}</h6>
+        <h6 class="card-subtitle mb-2 text-muted text-break">{{server.host}}</h6>
       </div>
-      <div class="d-flex  mb-2 mb-md-0 flex-row flex-md-column">
+      <div class="d-flex mb-2 mb-md-0 flex-row flex-md-column flex-shrink-0">
         <router-link :to="{name: 'server_edit', params: {id: server.id}}" class="btn btn-sm btn-primary me-2 flex-fill mb-0 mb-md-2">
           <i class="bi-pencil-square"></i> Edit
         </router-link>
