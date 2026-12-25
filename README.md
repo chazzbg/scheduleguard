@@ -1,4 +1,4 @@
-# AdGuard Home Schedule
+# ScheduleGuard
 
 Symfony 7.4 + RoadRunner backend, Vue 3 + Pinia + Vue Router frontend built with
 Symfony Webpack Encore. Data is stored in SQLite.

@@ -1,4 +1,5 @@
 {
+    "name": "scheduleguard/scheduleguard",
     "type": "project",
     "license": "proprietary",
     "minimum-stability": "stable",
