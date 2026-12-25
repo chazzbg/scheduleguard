@@ -168,7 +168,7 @@
 
 <script setup>
 import {computed, onMounted, reactive, ref} from "vue";
-import Datepicker from '@vuepic/vue-datepicker';
+import {VueDatePicker as Datepicker} from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css'
 import dayjs from "dayjs";
 import weekday from "dayjs/plugin/weekday";

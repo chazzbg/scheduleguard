@@ -84,17 +84,7 @@
       <excludeFolder url="file://$MODULE_DIR$/vendor/adhocore/cron-expr" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/symfony/expression-language" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/google/protobuf" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/internal/container" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/internal/destroy" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/internal/dload" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/internal/path" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/internal/toml" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/psr/http-client" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/react/async" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/react/event-loop" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/react/promise" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/roadrunner/api-dto" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/roadrunner/cli" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/roadrunner/goridge" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/roadrunner/metrics" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/roadrunner/worker" />
@@ -104,7 +94,7 @@
       <excludeFolder url="file://$MODULE_DIR$/vendor/symfony/polyfill-php86" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/symfony/process" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/symfony/type-info" />
-      <excludeFolder url="file://$MODULE_DIR$/vendor/yiisoft/injector" />
+      <excludeFolder url="file://$MODULE_DIR$/var/cache" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
