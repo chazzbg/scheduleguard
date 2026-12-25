@@ -56,7 +56,13 @@ Encore
     })
 
     // enables Sass/SCSS support
-    .enableSassLoader()
+    .enableSassLoader((options) => {
+        options.sassOptions = {
+            quietDeps: true,
+            // Bootstrap 5.3 still uses @import and legacy Sass functions; remove once Bootstrap 6 lands.
+            silenceDeprecations: ['import', 'global-builtin', 'if-function'],
+        };
+    })
 
     // uncomment if you use TypeScript
     //.enableTypeScriptLoader()
