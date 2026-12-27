@@ -6,6 +6,7 @@ use App\Entity\Rule;
 use App\Entity\Server;
 use App\Service\ScheduleRunner;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -45,7 +46,7 @@ class RuleController extends AbstractController
     }
 
     #[Route('/{rule}', name: 'show', methods: ['GET'])]
-    public function show(Rule $rule): JsonResponse
+    public function show(#[MapEntity] Rule $rule): JsonResponse
     {
         return $this->json($rule, 200, [], [
             AbstractNormalizer::IGNORED_ATTRIBUTES => ['rules', 'username', 'password', 'traces']
@@ -58,7 +59,7 @@ class RuleController extends AbstractController
         ValidatorInterface $validator,
         ManagerRegistry $registry,
         Request $request,
-        Rule $rule
+        #[MapEntity] Rule $rule
     ): JsonResponse {
         return $this->storeRule($serializer, $request, $registry, $validator, $rule);
     }
@@ -66,7 +67,7 @@ class RuleController extends AbstractController
     #[Route('/{rule}', name: 'delete  ', methods: ['DELETE'])]
     public function delete(
         ManagerRegistry $registry,
-        Rule $rule
+        #[MapEntity] Rule $rule
     ): Response {
         $manager = $registry->getManager();
         $manager->remove($rule);
@@ -75,7 +76,7 @@ class RuleController extends AbstractController
     }
 
     #[Route('/{rule}/status', name: 'status', methods: ['PUT'])]
-    public function status(Rule $rule, Request $request, ManagerRegistry $registry): JsonResponse
+    public function status(#[MapEntity] Rule $rule, Request $request, ManagerRegistry $registry): JsonResponse
     {
         $enabled = $request->toArray()['enabled'] ?? null;
         if (!is_bool($enabled)) {
@@ -91,7 +92,7 @@ class RuleController extends AbstractController
     }
 
     #[Route('/{rule}/block', name: 'block', methods: ['POST'])]
-    public function block(Rule $rule, ScheduleRunner $runner): JsonResponse
+    public function block(#[MapEntity] Rule $rule, ScheduleRunner $runner): JsonResponse
     {
         $runner->run(true, false, $rule);
 
@@ -101,7 +102,7 @@ class RuleController extends AbstractController
     }
 
     #[Route('/{rule}/unblock', name: 'unblock', methods: ['POST'])]
-    public function unblock(Rule $rule, ScheduleRunner $runner): JsonResponse
+    public function unblock(#[MapEntity] Rule $rule, ScheduleRunner $runner): JsonResponse
     {
         $runner->run(false, true, $rule);
 

@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\ApiClient\AdGuardHomeClient;
 use App\Entity\Server;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -40,7 +41,7 @@ class ServerController extends AbstractController
     }
 
     #[Route('/{server}', name: 'show', methods: ['GET'])]
-    public function show(Request $request, Server $server): JsonResponse
+    public function show(Request $request, #[MapEntity] Server $server): JsonResponse
     {
         $ignored = [ 'rules'];
         if(!$request->query->get('full')){
@@ -56,7 +57,7 @@ class ServerController extends AbstractController
         ValidatorInterface $validator,
         ManagerRegistry $registry,
         Request $request,
-        Server $server,
+        #[MapEntity] Server $server,
         AdGuardHomeClient $client
     ) {
         return $this->saveRule($server, $request, $validator, $client, $registry);
@@ -65,7 +66,7 @@ class ServerController extends AbstractController
     #[Route('/{server}', name: 'delete  ', methods: ['DELETE'])]
     public function delete(
         ManagerRegistry $registry,
-        Server $server
+        #[MapEntity] Server $server
     ) {
         $manager = $registry->getManager();
         $manager->remove($server);
@@ -76,7 +77,7 @@ class ServerController extends AbstractController
 
 
     #[Route('/{server}/live', name: 'live', methods: ['GET'])]
-    public function live(AdGuardHomeClient $client, Server $server): JsonResponse
+    public function live(AdGuardHomeClient $client, #[MapEntity] Server $server): JsonResponse
     {
         $client->setServer($server);
 
@@ -90,7 +91,7 @@ class ServerController extends AbstractController
     }
 
     #[Route('/{server}/clients', name: 'clients', methods: ['GET'])]
-    public function clients(AdGuardHomeClient $client, Server $server): JsonResponse
+    public function clients(AdGuardHomeClient $client, #[MapEntity] Server $server): JsonResponse
     {
         $client->setServer($server);
         return $this->json($client->clients()['clients']);
