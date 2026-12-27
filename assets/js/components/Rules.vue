@@ -116,11 +116,13 @@
 import {onMounted, reactive, ref} from "vue";
 import {useRuleStore} from "../store/rule";
 import {useServiceStore} from "../store/service";
+import {useToastStore} from "../store/toast";
 import ServiceIcon from "./ServiceIcon";
 import {api} from "../api/api";
 
 const store = useRuleStore()
 const serviceStore = useServiceStore();
+const toast = useToastStore();
 const pendingId = ref(null)
 
 let state = reactive({
@@ -128,13 +130,14 @@ let state = reactive({
   error: ""
 })
 
-let run = async (id, action) => {
+let run = async (id, action, message) => {
   pendingId.value = id
   try {
     await action()
     await store.loadRules()
+    toast.notify(message)
   } catch (e) {
-    console.error(e)
+    toast.notify("Action failed. Please try again.", "danger")
   } finally {
     pendingId.value = null
   }
@@ -147,16 +150,16 @@ let confirmDelete = (id) => {
 }
 
 let deleteRule = (id) => {
-  run(id, () => api.rules.delete(id))
+  run(id, () => api.rules.delete(id), "Rule deleted")
 }
 
 let runAction = (id, action) => {
-  run(id, () => api.rules[action](id))
+  run(id, () => api.rules[action](id), action === 'block' ? "Blocked now" : "Unblocked now")
 }
 
 let toggleStatus = (rule) => {
   const enabling = rule.enabled === false
-  run(rule.id, () => api.rules.status(rule.id, enabling))
+  run(rule.id, () => api.rules.status(rule.id, enabling), enabling ? "Rule enabled" : "Rule paused")
 }
 onMounted(async () => {
   try {

@@ -72,6 +72,9 @@ Never call `atob` or pass base64 icons from callers.
 - `.sg-pick-check` is hidden by default; rely on the sibling selector, don't toggle it in JS.
 - `.sg-filter` (wrapper) + `.sg-filter-clear` — inline filter input with an `×` clear button shown only when non-empty. Filtering must never drop existing `v-model` selections. Use `type="search"` (the native WebKit cross is hidden).
 
+### Toast — `store/toast.js`
+Store with `notify(message, type = 'success')` and `dismiss(id)`; toasts auto-dismiss after 3s. Container lives in `App.vue` (`.sg-toast-stack`). Use `type: 'danger'` for failures.
+
 ### Other helpers
 - `.sg-add-tile` — full-width dashed `+ Add server` link/button.
 - `.sg-summary` — white bordered info line (RuleForm live summary).
