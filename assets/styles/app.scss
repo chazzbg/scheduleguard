@@ -17,6 +17,18 @@ $border-radius: .75rem;
 $border-radius-sm: .5rem;
 $border-radius-lg: 1rem;
 
+// Dark theme
+$body-bg-dark: #0f172a;
+$body-color-dark: #e2e8f0;
+$body-secondary-color-dark: #94a3b8;
+$body-tertiary-color-dark: #64748b;
+$body-secondary-bg-dark: #1e293b;
+$body-tertiary-bg-dark: #1e293b;
+$border-color-dark: #334155;
+$headings-color-dark: #f8fafc;
+$link-color-dark: #a5b4fc;
+$link-hover-color-dark: #c7d2fe;
+
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/maps";
 @import "bootstrap/scss/mixins";
@@ -64,10 +76,71 @@ $border-radius-lg: 1rem;
 @import "bootstrap-icons/font/bootstrap-icons.scss";
 
 // --- ScheduleGuard components ---
+:root {
+  --sg-surface: #fff;
+  --sg-card-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .06);
+}
+
+[data-bs-theme="dark"] {
+  --sg-surface: #162033;
+  --sg-card-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 1px 3px rgba(0, 0, 0, .25);
+
+  .btn-light {
+    --bs-btn-color: var(--bs-body-color);
+    --bs-btn-bg: var(--bs-tertiary-bg);
+    --bs-btn-border-color: var(--bs-border-color);
+    --bs-btn-hover-color: var(--bs-body-color);
+    --bs-btn-hover-bg: var(--bs-secondary-bg);
+    --bs-btn-hover-border-color: var(--bs-border-color);
+    --bs-btn-active-color: var(--bs-body-color);
+    --bs-btn-active-bg: var(--bs-secondary-bg);
+    --bs-btn-active-border-color: var(--bs-border-color);
+    --bs-btn-disabled-color: var(--bs-secondary-color);
+    --bs-btn-disabled-bg: var(--bs-tertiary-bg);
+    --bs-btn-disabled-border-color: var(--bs-border-color);
+  }
+
+  .text-danger {
+    color: var(--bs-danger-text-emphasis) !important;
+  }
+
+  // VueDatePicker ships a light theme; align its variables with the dark palette.
+  .dp--theme-light {
+    --dp-background-color: #162033;
+    --dp-text-color: #e2e8f0;
+    --dp-hover-color: #1e293b;
+    --dp-hover-text-color: #f8fafc;
+    --dp-hover-icon-color: #cbd5e1;
+    --dp-primary-color: #4f46e5;
+    --dp-primary-disabled-color: #6366f1;
+    --dp-primary-text-color: #fff;
+    --dp-secondary-color: #94a3b8;
+    --dp-border-color: #334155;
+    --dp-menu-border-color: #334155;
+    --dp-border-color-hover: #64748b;
+    --dp-border-color-focus: #818cf8;
+    --dp-disabled-color: #1e293b;
+    --dp-disabled-color-text: #64748b;
+    --dp-scroll-bar-background: #162033;
+    --dp-scroll-bar-color: #334155;
+    --dp-success-color: #22c55e;
+    --dp-success-color-disabled: #166534;
+    --dp-icon-color: #94a3b8;
+    --dp-danger-color: #f87171;
+    --dp-marker-color: #f87171;
+    --dp-tooltip-color: #1e293b;
+    --dp-highlight-color: #4f46e533;
+    --dp-range-between-dates-background-color: #1e293b;
+    --dp-range-between-dates-text-color: #f8fafc;
+    --dp-range-between-border-color: #1e293b;
+    --dp-loader: 5px solid #4f46e5;
+  }
+}
+
 .card {
-  --bs-card-bg: #fff;
+  --bs-card-bg: var(--sg-surface);
   --bs-card-border-color: var(--bs-border-color);
-  box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .06);
+  box-shadow: var(--sg-card-shadow);
 }
 
 body {
@@ -75,11 +148,11 @@ body {
 }
 
 .navbar-sg {
-  background: #fff;
+  background: var(--sg-surface);
   border-bottom: 1px solid var(--bs-border-color);
 
   .navbar-brand {
-    color: $headings-color;
+    color: var(--bs-heading-color);
   }
 }
 
@@ -117,7 +190,7 @@ body {
   padding: .2rem .55rem .2rem .3rem;
   border: 1px solid var(--bs-border-color);
   border-radius: var(--bs-border-radius-pill);
-  background: #fff;
+  background: var(--sg-surface);
   font-size: .875rem;
 }
 
@@ -142,7 +215,7 @@ body {
   font-size: .75rem;
   font-weight: 600;
   color: var(--bs-secondary-color);
-  background: #fff;
+  background: var(--sg-surface);
 }
 
 .sg-day-on {
@@ -161,7 +234,7 @@ body {
   padding: .35rem .9rem;
   border: 1px solid var(--bs-border-color);
   border-radius: var(--bs-border-radius-pill);
-  background: #fff;
+  background: var(--sg-surface);
   color: var(--bs-body-color);
   font-weight: 600;
 }
@@ -219,7 +292,7 @@ body {
   padding: .25rem .7rem .25rem .55rem;
   border: 1px solid var(--bs-border-color);
   border-radius: var(--bs-border-radius-pill);
-  background: #fff;
+  background: var(--sg-surface);
   font-size: .875rem;
   line-height: 1.4;
   cursor: pointer;
@@ -254,7 +327,7 @@ body {
 }
 
 .sg-summary {
-  background: #fff;
+  background: var(--sg-surface);
 }
 
 .sg-tabular {

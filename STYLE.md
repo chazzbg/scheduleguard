@@ -35,7 +35,7 @@ in new CSS instead of re-declaring hex values.
 ## Layout conventions
 
 - Pages live in a `.row` with a centred `col-12 col-md-9/10 col-lg-9 mx-auto py-4` column; homepage is `row g-4 py-4` with a 3/9 split.
-- Navbar: `.navbar-sg.sticky-top` (white, bottom border, shield logo (`public/images/logo-*.png`) + navy bold brand; History is `btn-sm btn-light border`).
+- Navbar: `.navbar-sg.sticky-top` (surface, bottom border, shield logo (`public/images/logo-*.png`) + bold brand; theme toggle and History are `btn-sm btn-light border`).
 - Cards use the shared `.card` shadow, `p-4` body for forms, `p-3` for list rows.
 - Form pages start with a muted back `<router-link>` (`← Servers` / `← Rules`), then `h1.h3.fw-bold`; add forms keep the title row (RuleForm puts an Enabled switch on the right).
 - Forms use plain `<label class="form-label fw-semibold">` above inputs — **do not** use `form-floating`.
@@ -91,6 +91,6 @@ Never call `atob` or pass base64 icons from callers.
 - Read `assets/styles/app.scss` before adding CSS; reuse `.sg-*` helpers and Bootstrap utilities before writing new classes.
 - No new dependencies for styling. Bootstrap 5.3 + Bootstrap Icons only.
 - Keep existing `v-model` bindings/values intact when restructuring markup; put validation errors in `.invalid-feedback` / `text-danger small`, never always-visible empty divs.
-- Light theme only right now: `#fff` surfaces and `.card` shadows are hard-coded. If dark mode is added, move them to Bootstrap theme variables (`--bs-body-bg`, `--bs-card-bg`) rather than adding per-component overrides.
+- Light and dark themes use Bootstrap `data-bs-theme` on `<html>`. Surfaces use `--sg-surface` and card shadows `--sg-card-shadow` (defined per theme in `app.scss`); do not hard-code `#fff` in new components. `assets/js/theme.js` defaults to `System` (follows `prefers-color-scheme` live); the navbar dropdown selects System / Light / Dark and stores the choice in `localStorage['sg-theme']`.
 - After UI changes run `npm run dev` (webpack Encore). Sass deprecation warnings for Bootstrap's `@import` are silenced in `webpack.config.js` — leave that config alone.
 - Verify the page in a browser before calling a UI change done; this repo has no frontend tests.

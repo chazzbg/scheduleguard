@@ -64,7 +64,7 @@
           <div v-if="errors.general" class="alert alert-danger py-2">{{ errors.general }}</div>
 
           <div class="d-flex align-items-center justify-content-between">
-            <router-link :to="{name: 'home'}" class="btn btn-link text-secondary text-decoration-none">Cancel</router-link>
+            <router-link :to="{name: 'home'}" class="btn btn-link text-body-secondary text-decoration-none">Cancel</router-link>
             <button :disabled="running" class="btn btn-primary px-4" @click="submit">
               {{ serverId ? 'Save changes' : 'Add server' }}
             </button>

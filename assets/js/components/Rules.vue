@@ -18,7 +18,7 @@
       <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
         <div class="d-flex flex-wrap align-items-center gap-4">
           <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-clock text-primary fs-5"></i>
+            <i class="bi bi-clock text-primary-emphasis fs-5"></i>
             <div>
               <div class="fw-semibold fs-5">
                 {{ rule.blockAt }} <span class="text-muted fw-normal">→</span> {{ rule.unblockAt }}

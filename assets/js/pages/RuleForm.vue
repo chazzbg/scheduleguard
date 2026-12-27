@@ -135,11 +135,11 @@
       </div>
 
       <div class="sg-summary border rounded-3 p-3 small mb-3">
-        <i class="bi bi-info-circle me-1 text-primary"></i>{{ summary }}
+        <i class="bi bi-info-circle me-1 text-primary-emphasis"></i>{{ summary }}
       </div>
 
       <div class="d-flex align-items-center justify-content-between">
-        <router-link :to="{name: 'home'}" class="btn btn-link text-secondary text-decoration-none">Cancel</router-link>
+        <router-link :to="{name: 'home'}" class="btn btn-link text-body-secondary text-decoration-none">Cancel</router-link>
         <button :disabled="running" class="btn btn-primary px-4" @click="submit">
           {{ ruleId ? 'Save changes' : 'Add rule' }}
         </button>
