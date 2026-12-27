@@ -37,10 +37,12 @@
 
         <div class="btn-group btn-group-sm flex-shrink-0">
           <button type="button" class="btn btn-light border"
+                  :disabled="pendingId === rule.id"
                   :title="rule.enabled === false ? 'Enable rule' : 'Pause rule'"
                   :aria-label="rule.enabled === false ? 'Enable rule' : 'Pause rule'"
                   @click="toggleStatus(rule)">
-            <i class="bi" :class="rule.enabled === false ? 'bi-play-fill' : 'bi-pause-fill'"></i>
+            <span v-if="pendingId === rule.id" class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+            <i v-else class="bi" :class="rule.enabled === false ? 'bi-play-fill' : 'bi-pause-fill'"></i>
           </button>
           <router-link :to="{name: 'rule_edit', params: {id: rule.id}}"
                        class="btn btn-light border">
@@ -52,18 +54,21 @@
           </button>
           <ul class="dropdown-menu dropdown-menu-end">
             <li>
-              <button class="dropdown-item" @click="runAction(rule.id, 'block')">
+              <button class="dropdown-item" :disabled="pendingId === rule.id"
+                      @click="runAction(rule.id, 'block')">
                 <i class="bi bi-play-fill me-1"></i> Block now
               </button>
             </li>
             <li>
-              <button class="dropdown-item" @click="runAction(rule.id, 'unblock')">
+              <button class="dropdown-item" :disabled="pendingId === rule.id"
+                      @click="runAction(rule.id, 'unblock')">
                 <i class="bi bi-stop-fill me-1"></i> Unblock now
               </button>
             </li>
             <li><hr class="dropdown-divider"></li>
             <li>
-              <button class="dropdown-item text-danger" @click="confirmDelete(rule.id)">
+              <button class="dropdown-item text-danger" :disabled="pendingId === rule.id"
+                      @click="confirmDelete(rule.id)">
                 <i class="bi bi-trash-fill me-1"></i> Delete
               </button>
             </li>
@@ -108,7 +113,7 @@
 </template>
 
 <script setup>
-import {onMounted, reactive} from "vue";
+import {onMounted, reactive, ref} from "vue";
 import {useRuleStore} from "../store/rule";
 import {useServiceStore} from "../store/service";
 import ServiceIcon from "./ServiceIcon";
@@ -116,11 +121,24 @@ import {api} from "../api/api";
 
 const store = useRuleStore()
 const serviceStore = useServiceStore();
+const pendingId = ref(null)
 
 let state = reactive({
   running: true,
   error: ""
 })
+
+let run = async (id, action) => {
+  pendingId.value = id
+  try {
+    await action()
+    await store.loadRules()
+  } catch (e) {
+    console.error(e)
+  } finally {
+    pendingId.value = null
+  }
+}
 
 let confirmDelete = (id) => {
   if (window.confirm("Are you sure?")) {
@@ -128,19 +146,17 @@ let confirmDelete = (id) => {
   }
 }
 
-let deleteRule = async (id) => {
-  await api.rules.delete(id)
-  store.loadRules()
+let deleteRule = (id) => {
+  run(id, () => api.rules.delete(id))
 }
 
-let runAction = async (id, action) => {
-  await api.rules[action](id)
-  store.loadRules()
+let runAction = (id, action) => {
+  run(id, () => api.rules[action](id))
 }
 
-let toggleStatus = async (rule) => {
-  await api.rules.status(rule.id, rule.enabled === false)
-  store.loadRules()
+let toggleStatus = (rule) => {
+  const enabling = rule.enabled === false
+  run(rule.id, () => api.rules.status(rule.id, enabling))
 }
 onMounted(async () => {
   try {
