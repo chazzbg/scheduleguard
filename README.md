@@ -12,6 +12,7 @@
 ![Symfony](https://img.shields.io/badge/Symfony-7.4-000000?logo=symfony&logoColor=white)
 ![Vue](https://img.shields.io/badge/Vue-3-4FC08D?logo=vue.js&logoColor=white)
 [![Docker](https://img.shields.io/badge/Docker-ghcr.io%2Fchazzbg%2Fscheduleguard-2496ED?logo=docker&logoColor=white)](https://github.com/chazzbg/scheduleguard/pkgs/container/scheduleguard)
+[![Tests](https://github.com/chazzbg/scheduleguard/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/chazzbg/scheduleguard/actions/workflows/docker-publish.yml)
 
 </div>
 
@@ -85,6 +86,7 @@ Open **8080**, not 8081. Source changes hot-reload; SQLite lives in `var/data.db
 ```bash
 docker compose exec backend php bin/console app:run-schedule              # run scheduler once
 docker compose exec backend php bin/console app:run-schedule --force-block
+docker compose exec backend php vendor/bin/phpunit                        # run tests
 docker compose down -v                                                    # stop and wipe all data
 ```
 

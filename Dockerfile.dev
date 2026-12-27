@@ -1,7 +1,7 @@
 FROM php:8.5-cli-alpine
 
 COPY --from=ghcr.io/mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
-RUN install-php-extensions bcmath intl opcache zip sockets
+RUN install-php-extensions bcmath intl opcache zip sockets pcov
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 COPY --from=ghcr.io/roadrunner-server/roadrunner:3.5.1 /usr/bin/rr /usr/local/bin/rr

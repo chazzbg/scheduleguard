@@ -1,8 +1,9 @@
-name: Build and push Docker image
+name: CI
 
 on:
   push:
     branches: [main]
+  pull_request:
   release:
     types: [published]
 
@@ -11,7 +12,53 @@ permissions:
   packages: write
 
 jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: bcmath, intl, opcache, zip, sockets
+          coverage: pcov
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction --no-scripts
+
+      - name: Run tests
+        run: vendor/bin/phpunit --colors=never --coverage-html var/coverage/html --coverage-clover var/coverage/clover.xml --coverage-text=var/coverage/coverage.txt --only-summary-for-coverage-text
+
+      - name: Add coverage to job summary
+        if: always()
+        run: |
+          {
+            echo '## Coverage summary'
+            echo
+            echo '```text'
+            if [ -f var/coverage/coverage.txt ]; then
+              cat var/coverage/coverage.txt
+            else
+              echo 'No coverage report was generated.'
+            fi
+            echo '```'
+            echo
+            echo 'Full HTML report: download the `coverage-report` artifact from this workflow run.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: var/coverage/
+          retention-days: 14
+          if-no-files-found: ignore
+
   build:
+    needs: tests
+    if: github.event_name != 'pull_request'
     strategy:
       fail-fast: false
       matrix:
@@ -67,6 +114,7 @@ jobs:
 
   merge:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
